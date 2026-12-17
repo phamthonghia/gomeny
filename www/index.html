@@ -574,9 +574,7 @@
             hudCollapsed: hudLayer.classList.contains('is-collapsed')
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        } catch (_) {
-          // Bỏ qua nếu bộ nhớ trình duyệt bị chặn
-        }
+        } catch (_) {}
       }
 
       function scheduleSave() {
@@ -645,17 +643,22 @@
                 const pad = 16;
                 const angle = Math.random() * Math.PI * 2;
                 return {
+                  chi: Number.isFinite(g.chi) && g.chi >= 1 ? Math.floor(g.chi) : 1,
                   x: typeof g.x === 'number' ? g.x : pad + Math.random() * Math.max(state.width - pad * 2, 20),
                   y: typeof g.y === 'number' ? g.y : pad + Math.random() * Math.max(state.height - pad * 2 - 44, 20),
-                  vx: Math.cos(angle) * 0.9,
-                  vy: Math.sin(angle) * 0.9,
-                  pulsePhase: Math.random() * Math.PI * 2
+                  vx: Math.cos(angle) * 1.05,
+                  vy: Math.sin(angle) * 1.05,
+                  pulsePhase: Math.random() * Math.PI * 2,
+                  trail: []
                 };
               })
             : [];
+          checkAndMergeGoldDots();
 
+          const totalStocks = Array.isArray(data.stockDots)
+            ? data.stockDots.reduce((sum, s) => sum + (s.count || 1), 0)
+            : 0;
           if (Array.isArray(data.stockDots) && data.stockDots.length > 0) {
-            const totalCp = data.stockDots.reduce((sum, s) => sum + (s.count || 1), 0);
             const first = data.stockDots[0];
             const pad = 18;
             const angle = Math.random() * Math.PI * 2;
@@ -825,13 +828,17 @@
         };
       }
 
+      function getTotalGoldChi() {
+        return state.goldDots.reduce((sum, g) => sum + (g.chi || 1), 0);
+      }
+
       function getTotalStockCount() {
         return state.stockDots.reduce((sum, s) => sum + (s.count || 1), 0);
       }
 
       function getTotalPortfolioVND() {
         const dotsValue = getDotsPortfolioVND();
-        const goldValue = state.goldDots.length * state.goldSellPricePerChi;
+        const goldValue = getTotalGoldChi() * state.goldSellPricePerChi;
         const totalStocks = getTotalStockCount();
         const stockValue = totalStocks * state.stockSellPrice;
         return Math.floor(dotsValue + goldValue + stockValue + state.pendingInterestVND);
@@ -938,15 +945,52 @@
         const projectedYearInterest = Math.floor((state.currentYearPrincipal * state.interestRate) / 100);
         const projectedDividend = Math.floor((totalStocks * state.stockPrice * state.stockDividendRate) / 100);
         const totalEarnedSoFar = Math.floor(state.completedYearsInterestVND);
-        const goldNote = state.goldDots.length > 0 ? ' • Vàng không tính lãi' : '';
+        const totalGoldChi = getTotalGoldChi();
+        const goldNote = totalGoldChi > 0 ? ' • Vàng không tính lãi' : '';
         const stockNote = totalStocks > 0 ? ` • Cổ tức dự kiến +${formatVND(projectedDividend)}` : '';
         estInterestEl.textContent = `${formatVND(totalEarnedSoFar)} (Năm ${state.yearIndex}: ${stats.totalBooks} sổ • gốc tính lãi ${formatVND(state.currentYearPrincipal)} • +${formatVND(projectedYearInterest)}${stockNote}${goldNote})`;
         if (goldCountEl) {
-          goldCountEl.textContent = `${state.goldDots.length}`;
+          goldCountEl.textContent = `${totalGoldChi}`;
         }
         if (stockCountEl) {
           stockCountEl.textContent = `${totalStocks}`;
         }
+      }
+
+      function checkAndMergeGoldDots() {
+        let mergedAny = false;
+        while (true) {
+          const oneChiList = state.goldDots.filter((g) => (g.chi || 1) === 1);
+          if (oneChiList.length < 5) break;
+
+          const chosen = oneChiList.slice(0, 5);
+          const avgX = chosen.reduce((s, d) => s + d.x, 0) / chosen.length;
+          const avgY = chosen.reduce((s, d) => s + d.y, 0) / chosen.length;
+          const chosenSet = new Set(chosen);
+
+          state.goldDots = state.goldDots.filter((g) => !chosenSet.has(g));
+          const angle = Math.random() * Math.PI * 2;
+          state.goldDots.push({
+            chi: 5,
+            x: avgX,
+            y: avgY,
+            vx: Math.cos(angle) * 1.15,
+            vy: Math.sin(angle) * 1.15,
+            pulsePhase: Math.random() * Math.PI * 2,
+            trail: []
+          });
+
+          state.mergeWaves.push({
+            x: avgX,
+            y: avgY,
+            radius: 6,
+            maxRadius: 65,
+            alpha: 0.95,
+            rgb: { r: 250, g: 204, b: 21 }
+          });
+          mergedAny = true;
+        }
+        return mergedAny;
       }
 
       function buyOneChiGold() {
@@ -983,34 +1027,42 @@
 
         const pad = 28;
         const angle = Math.random() * Math.PI * 2;
+        const newGoldX = pad + Math.random() * Math.max(state.width - pad * 2, 20);
+        const newGoldY = pad + Math.random() * Math.max(state.height - pad * 2 - 44, 20);
         state.goldDots.push({
-          x: pad + Math.random() * Math.max(state.width - pad * 2, 20),
-          y: pad + Math.random() * Math.max(state.height - pad * 2 - 44, 20),
-          vx: Math.cos(angle) * 0.9,
-          vy: Math.sin(angle) * 0.9,
-          pulsePhase: Math.random() * Math.PI * 2
+          chi: 1,
+          x: newGoldX,
+          y: newGoldY,
+          vx: Math.cos(angle) * 1.05,
+          vy: Math.sin(angle) * 1.05,
+          pulsePhase: Math.random() * Math.PI * 2,
+          trail: []
         });
 
+        const didMerge = checkAndMergeGoldDots();
+
         state.mergeWaves.push({
-          x: state.width * 0.5,
-          y: state.height * 0.45,
-          radius: 14,
-          maxRadius: 120,
-          alpha: 0.95,
+          x: newGoldX,
+          y: newGoldY,
+          radius: 5,
+          maxRadius: 55,
+          alpha: 0.9,
           rgb: { r: 250, g: 204, b: 21 }
         });
 
+        const totalGoldChi = getTotalGoldChi();
         syncPrincipalWithCurrentDots();
         updateCounters();
         scheduleSave();
-        inspectUnitEl.textContent = '🪙 Đã mua 1 chỉ vàng';
-        inspectMetricEl.textContent = `• Tổng đang giữ: ${state.goldDots.length} chỉ (${formatVND(state.goldDots.length * state.goldSellPricePerChi)}) • Vàng không tính lãi`;
+        inspectUnitEl.textContent = didMerge ? '✨ Đã mua 1 chỉ & gộp 5 chỉ vàng!' : '🟡 Đã mua 1 đốm vàng (1 chỉ)';
+        inspectMetricEl.textContent = `• Tổng đang giữ: ${totalGoldChi} chỉ (${formatVND(totalGoldChi * state.goldSellPricePerChi)}) • Vàng không tính lãi`;
         inspectMetricEl.classList.add('is-savings');
         inspectPill.classList.add('is-visible');
       }
 
       function sellOneChiGold() {
-        if (state.goldDots.length === 0) {
+        const totalGoldChi = getTotalGoldChi();
+        if (totalGoldChi === 0 || state.goldDots.length === 0) {
           inspectUnitEl.textContent = 'Không có vàng để bán';
           inspectMetricEl.textContent = '• Bạn đang giữ 0 chỉ vàng';
           inspectMetricEl.classList.remove('is-savings');
@@ -1019,21 +1071,52 @@
         }
 
         const sellPrice = state.goldSellPricePerChi;
-        const soldGold = state.goldDots.pop();
+        let idx = state.goldDots.findIndex((g) => (g.chi || 1) === 1);
+        let posX = state.width * 0.5;
+        let posY = state.height * 0.45;
+
+        if (idx !== -1) {
+          const sold = state.goldDots[idx];
+          posX = sold.x;
+          posY = sold.y;
+          state.goldDots.splice(idx, 1);
+        } else {
+          const fiveChiDot = state.goldDots[state.goldDots.length - 1];
+          posX = fiveChiDot.x;
+          posY = fiveChiDot.y;
+          fiveChiDot.chi = (fiveChiDot.chi || 5) - 1;
+          if (fiveChiDot.chi <= 0) {
+            state.goldDots.pop();
+          } else {
+            for (let i = 0; i < 4; i++) {
+              const ang = (Math.PI * 2 * i) / 4;
+              state.goldDots.push({
+                chi: 1,
+                x: posX + Math.cos(ang) * 10,
+                y: posY + Math.sin(ang) * 10,
+                vx: Math.cos(ang) * 1.05,
+                vy: Math.sin(ang) * 1.05,
+                pulsePhase: Math.random() * Math.PI * 2,
+                trail: []
+              });
+            }
+          }
+        }
 
         state.mergeWaves.push({
-          x: soldGold ? soldGold.x : state.width * 0.5,
-          y: soldGold ? soldGold.y : state.height * 0.45,
-          radius: 14,
-          maxRadius: 120,
+          x: posX,
+          y: posY,
+          radius: 6,
+          maxRadius: 65,
           alpha: 0.95,
           rgb: { r: 249, g: 115, b: 22 }
         });
 
         spawnDotsFromAmount(sellPrice);
 
+        const remainingChi = getTotalGoldChi();
         inspectUnitEl.textContent = '💸 Đã bán 1 chỉ vàng';
-        inspectMetricEl.textContent = `• Nhận ${formatVND(sellPrice)} • Còn lại: ${state.goldDots.length} chỉ`;
+        inspectMetricEl.textContent = `• Nhận ${formatVND(sellPrice)} • Còn lại: ${remainingChi} chỉ`;
         inspectMetricEl.classList.add('is-savings');
         inspectPill.classList.add('is-visible');
       }
@@ -1488,36 +1571,70 @@
         });
 
         state.goldDots.forEach((g) => {
+          const isFiveChi = (g.chi || 1) >= 5;
+          const baseRadius = isFiveChi ? 3.4 : 2.5;
+          const speed = isFiveChi ? 1.15 : 1.05;
+
+          if (!Array.isArray(g.trail)) g.trail = [];
+          g.trail.push({ x: g.x, y: g.y });
+          const maxTrail = isFiveChi ? 9 : 6;
+          if (g.trail.length > maxTrail) g.trail.shift();
+
+          g.vx += (Math.random() - 0.5) * 0.03;
+          g.vy += (Math.random() - 0.5) * 0.03;
+          const mag = Math.hypot(g.vx, g.vy) || 1;
+          g.vx = (g.vx / mag) * speed;
+          g.vy = (g.vy / mag) * speed;
+
           g.x += g.vx * (dt * 60);
           g.y += g.vy * (dt * 60);
-          const pad = 16;
+          const pad = baseRadius + 10;
           if (g.x < pad) { g.x = pad; g.vx = Math.abs(g.vx); }
           else if (g.x > w - pad) { g.x = w - pad; g.vx = -Math.abs(g.vx); }
           if (g.y < pad) { g.y = pad; g.vy = Math.abs(g.vy); }
           else if (g.y > h - pad - 44) { g.y = h - pad - 44; g.vy = -Math.abs(g.vy); }
 
-          const glow = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, 12);
-          glow.addColorStop(0, 'rgba(253, 224, 71, 0.9)');
-          glow.addColorStop(0.5, 'rgba(234, 179, 8, 0.35)');
+          const pulse = Math.sin(now * 0.0045 + (g.pulsePhase || 0)) * 0.25;
+          const r = Math.max(baseRadius + pulse, 1.8);
+
+          for (let i = 1; i < g.trail.length; i += 2) {
+            const p0 = g.trail[i - 1];
+            const p1 = g.trail[i];
+            const t = i / g.trail.length;
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.strokeStyle = `rgba(250, 204, 21, ${t * (isFiveChi ? 0.55 : 0.38)})`;
+            ctx.lineWidth = Math.max(r * t * 1.1, 0.9);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+
+          const glowRadius = r * (isFiveChi ? 3.2 : 2.3);
+          const glow = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, glowRadius);
+          glow.addColorStop(0, isFiveChi ? 'rgba(254, 240, 138, 0.98)' : 'rgba(253, 224, 71, 0.85)');
+          glow.addColorStop(0.5, isFiveChi ? 'rgba(250, 204, 21, 0.45)' : 'rgba(234, 179, 8, 0.28)');
           glow.addColorStop(1, 'rgba(234, 179, 8, 0)');
           ctx.beginPath();
-          ctx.arc(g.x, g.y, 12, 0, Math.PI * 2);
+          ctx.arc(g.x, g.y, glowRadius, 0, Math.PI * 2);
           ctx.fillStyle = glow;
           ctx.fill();
 
-          ctx.fillStyle = '#facc15';
-          ctx.strokeStyle = '#fef08a';
-          ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.roundRect(g.x - 5, g.y - 3, 10, 6, 2);
+          ctx.arc(g.x, g.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = isFiveChi ? '#fde047' : '#facc15';
           ctx.fill();
-          ctx.stroke();
 
-          ctx.font = '700 8px ui-sans-serif, system-ui, sans-serif';
+          ctx.beginPath();
+          ctx.arc(g.x, g.y, r * 0.46, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+
+          ctx.font = `700 ${isFiveChi ? 10 : 9}px ui-sans-serif, system-ui, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.fillStyle = '#fef08a';
-          ctx.fillText('1 chỉ', g.x, g.y - 6);
+          ctx.fillStyle = isFiveChi ? '#fef08a' : '#fde047';
+          ctx.fillText(isFiveChi ? '5 chỉ' : '1 chỉ', g.x, g.y - r - 4);
         });
 
         if (state.stockDots.length > 0) {
