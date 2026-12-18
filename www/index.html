@@ -4,11 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Gomeny — Các Đốm Sáng</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-void: #03070e;
       --bg-deep: #060f1c;
-      --panel-bg: rgba(7, 16, 29, 0.82);
+      --panel-bg: rgba(7, 16, 29, 0.86);
       --panel-border: rgba(148, 163, 184, 0.24);
       --edu-purple: #c084fc;
       --text-primary: #f8fafc;
@@ -32,7 +36,7 @@
       min-height: 100dvh;
       background: radial-gradient(circle at 50% 42%, var(--bg-deep) 0%, var(--bg-void) 78%);
       color: var(--text-primary);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow: hidden;
     }
 
@@ -42,7 +46,8 @@
       height: 100%;
       min-height: 360px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, rgba(192, 132, 252, 0.08), transparent 60%),
+      background:
+        radial-gradient(circle at 50% 45%, rgba(192, 132, 252, 0.08), transparent 60%),
         linear-gradient(180deg, #060e1a 0%, var(--bg-void) 100%);
     }
 
@@ -72,8 +77,8 @@
     .hud-glass {
       pointer-events: auto;
       background: var(--panel-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--panel-border);
       border-radius: 16px;
     }
@@ -181,7 +186,7 @@
       font-size: 12px;
       line-height: 1.35;
       color: var(--text-primary);
-      max-width: min(100%, 420px);
+      max-width: min(100%, 440px);
       opacity: 0;
       transform: translateY(4px);
       transition: opacity 0.18s ease, transform 0.18s ease;
@@ -213,13 +218,13 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      padding: 7px 13px;
+      padding: 8px 13px;
       font-size: 12px;
       color: #e2e8f0;
     }
 
     .interest-input {
-      width: 58px;
+      width: 64px;
       padding: 3px 6px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.35);
@@ -292,7 +297,7 @@
       color: #f8fafc;
       cursor: pointer;
       border: 1px solid rgba(148, 163, 184, 0.35);
-      background: rgba(7, 16, 29, 0.82);
+      background: rgba(7, 16, 29, 0.86);
       border-radius: 999px;
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
     }
@@ -351,22 +356,22 @@
               <input id="monthly-deposit-toggle" type="checkbox" style="accent-color: #4ade80; cursor: pointer;" />
               <span>Mỗi tháng bỏ thêm:</span>
             </label>
-            <input id="monthly-deposit-input" type="number" class="interest-input" style="width: 96px; color: #4ade80;" min="0" step="10000" value="100000" aria-label="Số tiền bỏ thêm mỗi tháng (VNĐ)" />
+            <input id="monthly-deposit-input" type="number" class="interest-input" style="width: 98px; color: #4ade80;" min="0" step="10000" value="100000" aria-label="Số tiền bỏ thêm mỗi tháng (VNĐ)" />
             <span>đ</span>
             <span style="color: #475569;">|</span>
-            <span>Giá mua vàng: <input id="gold-price-input" type="number" class="interest-input" style="width: 96px; color: #fde047;" min="1000000" step="100000" value="8500000" aria-label="Giá mua 1 chỉ vàng (VNĐ)" />đ/chỉ</span>
+            <span>Giá mua vàng: <input id="gold-price-input" type="number" class="interest-input" style="width: 98px; color: #fde047;" min="1000000" step="100000" value="8500000" aria-label="Giá mua 1 chỉ vàng (VNĐ)" />đ/chỉ</span>
             <button id="btn-buy-gold" type="button" class="pill-btn star-btn" style="padding: 3px 10px; font-size: 11px;" title="Dùng tiền từ các đốm sáng để mua 1 chỉ vàng">🪙 Mua 1 chỉ</button>
-            <span>Giá bán vàng: <input id="gold-sell-price-input" type="number" class="interest-input" style="width: 96px; color: #fb923c;" min="1000000" step="100000" value="8300000" aria-label="Giá bán 1 chỉ vàng (VNĐ)" />đ/chỉ</span>
+            <span>Giá bán vàng: <input id="gold-sell-price-input" type="number" class="interest-input" style="width: 98px; color: #fb923c;" min="1000000" step="100000" value="8300000" aria-label="Giá bán 1 chỉ vàng (VNĐ)" />đ/chỉ</span>
             <button id="btn-sell-gold" type="button" class="pill-btn orange-btn" style="padding: 3px 10px; font-size: 11px;" title="Bán 1 chỉ vàng để nhận tiền thành các đốm sáng">💸 Bán 1 chỉ</button>
             <span>Đang giữ: <strong id="gold-count" style="color: #fde047;">0</strong> chỉ</span>
             <span style="color: #475569;">|</span>
-            <span>Giá mua CP: <input id="stock-price-input" type="number" class="interest-input" style="width: 86px; color: #38bdf8;" min="1000" step="1000" value="30000" aria-label="Giá mua 1 cổ phiếu (VNĐ)" />đ</span>
+            <span>Giá mua CP: <input id="stock-price-input" type="number" class="interest-input" style="width: 88px; color: #38bdf8;" min="1000" step="1000" value="30000" aria-label="Giá mua 1 cổ phiếu (VNĐ)" />đ</span>
             <button id="btn-buy-stock" type="button" class="pill-btn spawn-btn" style="padding: 3px 10px; font-size: 11px;" title="Dùng tiền từ các đốm sáng để mua 1 cổ phiếu">📈 Mua 1 cp</button>
             <button id="btn-buy-10-stock" type="button" class="pill-btn spawn-btn" style="padding: 3px 10px; font-size: 11px;" title="Dùng tiền từ các đốm sáng để mua 10 cổ phiếu">📈 Mua 10 cp</button>
-            <span>Giá bán CP: <input id="stock-sell-price-input" type="number" class="interest-input" style="width: 86px; color: #c084fc;" min="1000" step="1000" value="32000" aria-label="Giá bán 1 cổ phiếu (VNĐ)" />đ</span>
+            <span>Giá bán CP: <input id="stock-sell-price-input" type="number" class="interest-input" style="width: 88px; color: #c084fc;" min="1000" step="1000" value="32000" aria-label="Giá bán 1 cổ phiếu (VNĐ)" />đ</span>
             <button id="btn-sell-stock" type="button" class="pill-btn purple-btn" style="padding: 3px 10px; font-size: 11px;" title="Bán 1 cổ phiếu để nhận tiền thành các đốm sáng">📉 Bán 1 cp</button>
             <button id="btn-sell-10-stock" type="button" class="pill-btn purple-btn" style="padding: 3px 10px; font-size: 11px;" title="Bán 10 cổ phiếu để nhận tiền thành các đốm sáng">📉 Bán 10 cp</button>
-            <span>Cổ tức: <input id="stock-dividend-input" type="number" class="interest-input" style="width: 52px; color: #4ade80;" min="0" max="100" step="0.5" value="5" aria-label="Cổ tức năm (%)" />%/năm</span>
+            <span>Cổ tức: <input id="stock-dividend-input" type="number" class="interest-input" style="width: 56px; color: #4ade80;" min="0" max="100" step="0.5" value="5" aria-label="Cổ tức năm (%)" />%/năm</span>
             <span>CP đang giữ: <strong id="stock-count" style="color: #38bdf8;">0</strong></span>
           </div>
         </div>
@@ -402,6 +407,8 @@
               <span>200Tr ★: <strong id="count-200m" style="color: #fde047;">0</strong></span>
               <span style="color: #475569;">|</span>
               <span>500Tr ✡: <strong id="count-500m" style="color: #4ade80;">0</strong></span>
+              <span style="color: #475569;">|</span>
+              <span>1 Tỷ ✡: <strong id="count-1b" style="color: #facc15;">0</strong></span>
             </div>
 
             <div id="inspect-pill" class="hud-glass inspect-pill" aria-live="polite">
@@ -424,6 +431,7 @@
             <button id="btn-spawn-100m" type="button" class="pill-btn white-btn" title="Thêm 100.000.000đ (Trắng)">+100 Triệu (Trắng)</button>
             <button id="btn-spawn-200m" type="button" class="pill-btn star-btn" title="Thêm 200.000.000đ (Ngôi sao vàng)">+200 Triệu (Sao vàng ★)</button>
             <button id="btn-spawn-500m" type="button" class="pill-btn hex-btn" title="Thêm 500.000.000đ (Ngôi sao lục giác xanh lá)">+500 Triệu (Sao lục giác ✡)</button>
+            <button id="btn-spawn-1b" type="button" class="pill-btn star-btn" title="Thêm 1.000.000.000đ (Ngôi sao 6 cánh vàng)">+1 Tỷ (Sao 6 cánh vàng ✡)</button>
           </div>
         </div>
       </div>
@@ -437,19 +445,21 @@
       const STORAGE_KEY = 'gomeny_viet_nam_thinh_vuong_state_v1';
       const INITIAL_SMALL_DOTS = 8;
 
+      // Cấu hình 12 bậc đốm sáng và sổ tiết kiệm
       const TIER_CONFIG = {
-        1:  { tier: 1,  value: 1000,      label: 'Đốm 1k',                    shortLabel: '',          shape: 'circle',  rgb: { r: 56,  g: 189, b: 248 }, coreColor: '#e0f2fe', radius: 1.5, baseSpeed: 0.65, mergeCount: 10, nextTier: 2 },
-        2:  { tier: 2,  value: 10000,     label: 'Đốm 10k',                   shortLabel: '10k',       shape: 'circle',  rgb: { r: 56,  g: 189, b: 248 }, coreColor: '#e0f2fe', radius: 1.9, baseSpeed: 0.75, mergeCount: 2,  nextTier: 3 },
-        3:  { tier: 3,  value: 20000,     label: 'Đốm 20k',                   shortLabel: '20k',       shape: 'circle',  rgb: { r: 56,  g: 189, b: 248 }, coreColor: '#e0f2fe', radius: 2.2, baseSpeed: 0.85, mergeCount: null, nextTier: null },
-        4:  { tier: 4,  value: 50000,     label: 'Đốm 50k',                   shortLabel: '50k',       shape: 'circle',  rgb: { r: 249, g: 115, b: 22  }, coreColor: '#ffedd5', radius: 2.5, baseSpeed: 0.95, mergeCount: 2,  nextTier: 5 },
-        5:  { tier: 5,  value: 100000,    label: 'Sổ Tiết kiệm 100k',         shortLabel: '100k',      shape: 'circle',  rgb: { r: 192, g: 132, b: 252 }, coreColor: '#f5d0fe', radius: 2.5, baseSpeed: 1.05, mergeCount: 10, nextTier: 6 },
-        6:  { tier: 6,  value: 1000000,   label: 'Sổ Tiết kiệm 1 Triệu',      shortLabel: '1 Triệu',   shape: 'circle',  rgb: { r: 34,  g: 197, b: 94  }, coreColor: '#dcfce7', radius: 2.5, baseSpeed: 1.2,  mergeCount: 5,  nextTier: 7 },
-        7:  { tier: 7,  value: 5000000,   label: 'Sổ Tiết kiệm 5 Triệu',      shortLabel: '5 Triệu',   shape: 'circle',  rgb: { r: 239, g: 68,  b: 68  }, coreColor: '#fee2e2', radius: 2.5, baseSpeed: 1.35, mergeCount: 2,  nextTier: 8 },
-        8:  { tier: 8,  value: 10000000,  label: 'Sổ Tiết kiệm 10 Triệu',     shortLabel: '10 Triệu',  shape: 'circle',  rgb: { r: 250, g: 204, b: 21  }, coreColor: '#fef9c3', radius: 2.5, baseSpeed: 1.5,  mergeCount: 5,  nextTier: 9 },
-        9:  { tier: 9,  value: 50000000,  label: 'Sổ Tiết kiệm 50 Triệu',     shortLabel: '50 Triệu',  shape: 'circle',  rgb: { r: 244, g: 114, b: 182 }, coreColor: '#fce7f3', radius: 2.5, baseSpeed: 1.7,  mergeCount: 2,  nextTier: 10 },
-        10: { tier: 10, value: 100000000, label: 'Sổ Tiết kiệm 100 Triệu',    shortLabel: '100 Triệu', shape: 'circle',  rgb: { r: 255, g: 255, b: 255 }, coreColor: '#ffffff', radius: 2.5, baseSpeed: 1.9,  mergeCount: 2,  nextTier: 11 },
-        11: { tier: 11, value: 200000000, label: 'Ngôi Sao Vàng 200 Triệu',   shortLabel: '200 Triệu', shape: 'star',    rgb: { r: 250, g: 204, b: 21  }, coreColor: '#fef9c3', radius: 2.5, baseSpeed: 2.05, mergeCount: null, nextTier: null },
-        12: { tier: 12, value: 500000000, label: 'Ngôi Sao Lục Giác 500 Triệu',shortLabel: '500 Triệu', shape: 'hexstar', rgb: { r: 34,  g: 197, b: 94  }, coreColor: '#dcfce7', radius: 2.5, baseSpeed: 2.2,  mergeCount: null, nextTier: null }
+        1:  { tier: 1,  value: 1000,      label: 'Đốm 1k',                     shortLabel: '',          shape: 'circle',  rgb: { r: 56,  g: 189, b: 248 }, coreColor: '#e0f2fe', radius: 1.5, baseSpeed: 0.65, mergeCount: 10, nextTier: 2 },
+        2:  { tier: 2,  value: 10000,     label: 'Đốm 10k',                    shortLabel: '10k',       shape: 'circle',  rgb: { r: 56,  g: 189, b: 248 }, coreColor: '#e0f2fe', radius: 1.9, baseSpeed: 0.75, mergeCount: 2,  nextTier: 3 },
+        3:  { tier: 3,  value: 20000,     label: 'Đốm 20k',                    shortLabel: '20k',       shape: 'circle',  rgb: { r: 56,  g: 189, b: 248 }, coreColor: '#e0f2fe', radius: 2.2, baseSpeed: 0.85, mergeCount: null, nextTier: null },
+        4:  { tier: 4,  value: 50000,     label: 'Đốm 50k',                    shortLabel: '50k',       shape: 'circle',  rgb: { r: 249, g: 115, b: 22  }, coreColor: '#ffedd5', radius: 2.5, baseSpeed: 0.95, mergeCount: 2,  nextTier: 5 },
+        5:  { tier: 5,  value: 100000,    label: 'Sổ Tiết kiệm 100k',          shortLabel: '100k',      shape: 'circle',  rgb: { r: 192, g: 132, b: 252 }, coreColor: '#f5d0fe', radius: 2.5, baseSpeed: 1.05, mergeCount: 10, nextTier: 6 },
+        6:  { tier: 6,  value: 1000000,   label: 'Sổ Tiết kiệm 1 Triệu',       shortLabel: '1 Triệu',   shape: 'circle',  rgb: { r: 34,  g: 197, b: 94  }, coreColor: '#dcfce7', radius: 2.5, baseSpeed: 1.2,  mergeCount: 5,  nextTier: 7 },
+        7:  { tier: 7,  value: 5000000,   label: 'Sổ Tiết kiệm 5 Triệu',       shortLabel: '5 Triệu',   shape: 'circle',  rgb: { r: 239, g: 68,  b: 68  }, coreColor: '#fee2e2', radius: 2.5, baseSpeed: 1.35, mergeCount: 2,  nextTier: 8 },
+        8:  { tier: 8,  value: 10000000,  label: 'Sổ Tiết kiệm 10 Triệu',      shortLabel: '10 Triệu',  shape: 'circle',  rgb: { r: 250, g: 204, b: 21  }, coreColor: '#fef9c3', radius: 2.5, baseSpeed: 1.5,  mergeCount: 5,  nextTier: 9 },
+        9:  { tier: 9,  value: 50000000,  label: 'Sổ Tiết kiệm 50 Triệu',      shortLabel: '50 Triệu',  shape: 'circle',  rgb: { r: 244, g: 114, b: 182 }, coreColor: '#fce7f3', radius: 2.5, baseSpeed: 1.7,  mergeCount: 2,  nextTier: 10 },
+        10: { tier: 10, value: 100000000, label: 'Sổ Tiết kiệm 100 Triệu',     shortLabel: '100 Triệu', shape: 'circle',  rgb: { r: 255, g: 255, b: 255 }, coreColor: '#ffffff', radius: 2.5, baseSpeed: 1.9,  mergeCount: 2,  nextTier: 11 },
+        11: { tier: 11, value: 200000000, label: 'Ngôi Sao Vàng 200 Triệu',    shortLabel: '200 Triệu', shape: 'star',    rgb: { r: 250, g: 204, b: 21  }, coreColor: '#fef9c3', radius: 2.5, baseSpeed: 2.05, mergeCount: 5,  nextTier: 13 },
+        12: { tier: 12, value: 500000000, label: 'Ngôi Sao Lục Giác 500 Triệu', shortLabel: '500 Triệu', shape: 'hexstar', rgb: { r: 34,  g: 197, b: 94  }, coreColor: '#dcfce7', radius: 2.5, baseSpeed: 2.2,  mergeCount: null, nextTier: null },
+        13: { tier: 13, value: 1000000000, label: 'Ngôi Sao 6 Cánh Vàng 1 Tỷ', shortLabel: '1 Tỷ',      shape: 'hexstar', rgb: { r: 250, g: 204, b: 21  }, coreColor: '#fef9c3', radius: 3.0, baseSpeed: 2.4,  mergeCount: null, nextTier: null }
       };
 
       const stage = document.getElementById('app-stage');
@@ -478,7 +488,8 @@
         9: document.getElementById('count-50m'),
         10: document.getElementById('count-100m'),
         11: document.getElementById('count-200m'),
-        12: document.getElementById('count-500m')
+        12: document.getElementById('count-500m'),
+        13: document.getElementById('count-1b')
       };
       const savingsBookCountEl = document.getElementById('savings-book-count');
 
@@ -510,7 +521,7 @@
       const state = {
         width: 800,
         height: 600,
-        dpr: Math.min(window.devicePixelRatio || 1, 1.5),
+        dpr: Math.min(window.devicePixelRatio || 1, 1.25),
         dots: [],
         mergeWaves: [],
         nextId: 1,
@@ -562,7 +573,7 @@
             daysSinceLastDeposit: state.daysSinceLastDeposit,
             goldPricePerChi: state.goldPricePerChi,
             goldSellPricePerChi: state.goldSellPricePerChi,
-            goldDots: state.goldDots.map((g) => ({ x: g.x, y: g.y })),
+            goldDots: state.goldDots.map((g) => ({ x: g.x, y: g.y, chi: g.chi || 1 })),
             stockPrice: state.stockPrice,
             stockSellPrice: state.stockSellPrice,
             stockDividendRate: state.stockDividendRate,
@@ -579,7 +590,7 @@
 
       function scheduleSave() {
         if (saveTimer) clearTimeout(saveTimer);
-        saveTimer = setTimeout(saveToLocalStorage, 150);
+        saveTimer = setTimeout(saveToLocalStorage, 200);
       }
 
       function clearLocalStorageData() {
@@ -643,18 +654,14 @@
                 const pad = 16;
                 const angle = Math.random() * Math.PI * 2;
                 return {
-                  chi: Number.isFinite(g.chi) && g.chi >= 1 ? Math.floor(g.chi) : 1,
                   x: typeof g.x === 'number' ? g.x : pad + Math.random() * Math.max(state.width - pad * 2, 20),
                   y: typeof g.y === 'number' ? g.y : pad + Math.random() * Math.max(state.height - pad * 2 - 44, 20),
-                  vx: Math.cos(angle) * 1.05,
-                  vy: Math.sin(angle) * 1.05,
-                  pulsePhase: Math.random() * Math.PI * 2,
-                  trail: []
+                  vx: Math.cos(angle) * 0.9,
+                  vy: Math.sin(angle) * 0.9,
+                  chi: g.chi || 1
                 };
               })
             : [];
-          checkAndMergeGoldDots();
-
           const totalStocks = Array.isArray(data.stockDots)
             ? data.stockDots.reduce((sum, s) => sum + (s.count || 1), 0)
             : 0;
@@ -662,12 +669,12 @@
             const first = data.stockDots[0];
             const pad = 18;
             const angle = Math.random() * Math.PI * 2;
-            state.stockDots = totalCp > 0 ? [{
+            state.stockDots = totalStocks > 0 ? [{
               x: typeof first.x === 'number' ? first.x : pad + Math.random() * Math.max(state.width - pad * 2, 20),
               y: typeof first.y === 'number' ? first.y : pad + Math.random() * Math.max(state.height - pad * 2 - 44, 20),
               vx: Math.cos(angle) * 1.1,
               vy: Math.sin(angle) * 1.1,
-              count: totalCp
+              count: totalStocks
             }] : [];
           } else {
             state.stockDots = [];
@@ -695,7 +702,7 @@
         const rect = stage.getBoundingClientRect();
         state.width = Math.max(rect.width || window.innerWidth, 320);
         state.height = Math.max(rect.height || window.innerHeight, 360);
-        state.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        state.dpr = Math.min(window.devicePixelRatio || 1, 1.25);
         canvas.width = Math.floor(state.width * state.dpr);
         canvas.height = Math.floor(state.height * state.dpr);
         ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
@@ -741,7 +748,7 @@
       function spawnDotsFromAmount(amountVND) {
         let rem = Math.floor(amountVND / 1000) * 1000;
         if (rem < 1000) return;
-        const tiersDesc = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+        const tiersDesc = [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
         for (const t of tiersDesc) {
           const val = TIER_CONFIG[t].value;
           const count = Math.floor(rem / val);
@@ -760,11 +767,11 @@
       }
 
       function updateCounters() {
-        const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0 };
+        const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0 };
         state.dots.forEach((d) => {
           if (counts[d.tier] !== undefined) counts[d.tier] += 1;
         });
-        for (let t = 1; t <= 12; t++) {
+        for (let t = 1; t <= 13; t++) {
           if (countEls[t]) countEls[t].textContent = `${counts[t]}`;
         }
         if (btnRemoveDot) btnRemoveDot.disabled = state.dots.length === 0;
@@ -801,6 +808,46 @@
         return state.dots.reduce((sum, d) => sum + (d.value || 0), 0);
       }
 
+      function getTotalGoldChi() {
+        return state.goldDots.reduce((sum, g) => sum + (g.chi || 1), 0);
+      }
+
+      function mergeFiveChiGoldDots() {
+        const singleDots = state.goldDots.filter((g) => (g.chi || 1) === 1);
+        if (singleDots.length < 5) return false;
+
+        let mergedAny = false;
+        while (true) {
+          const ones = state.goldDots.filter((g) => (g.chi || 1) === 1);
+          if (ones.length < 5) break;
+          const group = ones.slice(0, 5);
+          const avgX = group.reduce((s, g) => s + g.x, 0) / 5;
+          const avgY = group.reduce((s, g) => s + g.y, 0) / 5;
+          const angle = Math.random() * Math.PI * 2;
+
+          const removeSet = new Set(group);
+          state.goldDots = state.goldDots.filter((g) => !removeSet.has(g));
+          state.goldDots.push({
+            x: avgX,
+            y: avgY,
+            vx: Math.cos(angle) * 0.95,
+            vy: Math.sin(angle) * 0.95,
+            chi: 5
+          });
+
+          state.mergeWaves.push({
+            x: avgX,
+            y: avgY,
+            radius: 10,
+            maxRadius: 95,
+            alpha: 0.95,
+            rgb: { r: 250, g: 204, b: 21 }
+          });
+          mergedAny = true;
+        }
+        return mergedAny;
+      }
+
       function getSavingsStats() {
         let largeBooksCount = 0;
         let largeBooksValue = 0;
@@ -826,10 +873,6 @@
           smallPoolValue,
           interestPrincipal
         };
-      }
-
-      function getTotalGoldChi() {
-        return state.goldDots.reduce((sum, g) => sum + (g.chi || 1), 0);
       }
 
       function getTotalStockCount() {
@@ -933,6 +976,7 @@
         const currentDay = Math.floor(state.dayProgress) % 365;
         const stats = getSavingsStats();
         const totalStocks = getTotalStockCount();
+        const totalGoldChi = getTotalGoldChi();
         state.currentYearPrincipal = stats.interestPrincipal;
         const totalWithCompletedInterest = getTotalPortfolioVND();
         yearCounterEl.textContent = `${state.yearIndex}`;
@@ -945,7 +989,6 @@
         const projectedYearInterest = Math.floor((state.currentYearPrincipal * state.interestRate) / 100);
         const projectedDividend = Math.floor((totalStocks * state.stockPrice * state.stockDividendRate) / 100);
         const totalEarnedSoFar = Math.floor(state.completedYearsInterestVND);
-        const totalGoldChi = getTotalGoldChi();
         const goldNote = totalGoldChi > 0 ? ' • Vàng không tính lãi' : '';
         const stockNote = totalStocks > 0 ? ` • Cổ tức dự kiến +${formatVND(projectedDividend)}` : '';
         estInterestEl.textContent = `${formatVND(totalEarnedSoFar)} (Năm ${state.yearIndex}: ${stats.totalBooks} sổ • gốc tính lãi ${formatVND(state.currentYearPrincipal)} • +${formatVND(projectedYearInterest)}${stockNote}${goldNote})`;
@@ -955,42 +998,6 @@
         if (stockCountEl) {
           stockCountEl.textContent = `${totalStocks}`;
         }
-      }
-
-      function checkAndMergeGoldDots() {
-        let mergedAny = false;
-        while (true) {
-          const oneChiList = state.goldDots.filter((g) => (g.chi || 1) === 1);
-          if (oneChiList.length < 5) break;
-
-          const chosen = oneChiList.slice(0, 5);
-          const avgX = chosen.reduce((s, d) => s + d.x, 0) / chosen.length;
-          const avgY = chosen.reduce((s, d) => s + d.y, 0) / chosen.length;
-          const chosenSet = new Set(chosen);
-
-          state.goldDots = state.goldDots.filter((g) => !chosenSet.has(g));
-          const angle = Math.random() * Math.PI * 2;
-          state.goldDots.push({
-            chi: 5,
-            x: avgX,
-            y: avgY,
-            vx: Math.cos(angle) * 1.15,
-            vy: Math.sin(angle) * 1.15,
-            pulsePhase: Math.random() * Math.PI * 2,
-            trail: []
-          });
-
-          state.mergeWaves.push({
-            x: avgX,
-            y: avgY,
-            radius: 6,
-            maxRadius: 65,
-            alpha: 0.95,
-            rgb: { r: 250, g: 204, b: 21 }
-          });
-          mergedAny = true;
-        }
-        return mergedAny;
       }
 
       function buyOneChiGold() {
@@ -1011,7 +1018,7 @@
         state.hoveredId = null;
 
         if (remainingCash >= 1000) {
-          const tiersDesc = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+          const tiersDesc = [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
           let rem = remainingCash;
           for (const t of tiersDesc) {
             const val = TIER_CONFIG[t].value;
@@ -1027,42 +1034,37 @@
 
         const pad = 28;
         const angle = Math.random() * Math.PI * 2;
-        const newGoldX = pad + Math.random() * Math.max(state.width - pad * 2, 20);
-        const newGoldY = pad + Math.random() * Math.max(state.height - pad * 2 - 44, 20);
         state.goldDots.push({
-          chi: 1,
-          x: newGoldX,
-          y: newGoldY,
-          vx: Math.cos(angle) * 1.05,
-          vy: Math.sin(angle) * 1.05,
-          pulsePhase: Math.random() * Math.PI * 2,
-          trail: []
+          x: pad + Math.random() * Math.max(state.width - pad * 2, 20),
+          y: pad + Math.random() * Math.max(state.height - pad * 2 - 44, 20),
+          vx: Math.cos(angle) * 0.9,
+          vy: Math.sin(angle) * 0.9,
+          chi: 1
         });
 
-        const didMerge = checkAndMergeGoldDots();
+        const mergedToFive = mergeFiveChiGoldDots();
+        const totalGoldChi = getTotalGoldChi();
 
         state.mergeWaves.push({
-          x: newGoldX,
-          y: newGoldY,
-          radius: 5,
-          maxRadius: 55,
-          alpha: 0.9,
+          x: state.width * 0.5,
+          y: state.height * 0.45,
+          radius: 14,
+          maxRadius: 120,
+          alpha: 0.95,
           rgb: { r: 250, g: 204, b: 21 }
         });
 
-        const totalGoldChi = getTotalGoldChi();
         syncPrincipalWithCurrentDots();
         updateCounters();
         scheduleSave();
-        inspectUnitEl.textContent = didMerge ? '✨ Đã mua 1 chỉ & gộp 5 chỉ vàng!' : '🟡 Đã mua 1 đốm vàng (1 chỉ)';
+        inspectUnitEl.textContent = mergedToFive ? '🪙 Đã gộp 5 chỉ thành đốm vàng 5 chỉ!' : '🪙 Đã mua 1 chỉ vàng';
         inspectMetricEl.textContent = `• Tổng đang giữ: ${totalGoldChi} chỉ (${formatVND(totalGoldChi * state.goldSellPricePerChi)}) • Vàng không tính lãi`;
         inspectMetricEl.classList.add('is-savings');
         inspectPill.classList.add('is-visible');
       }
 
       function sellOneChiGold() {
-        const totalGoldChi = getTotalGoldChi();
-        if (totalGoldChi === 0 || state.goldDots.length === 0) {
+        if (state.goldDots.length === 0) {
           inspectUnitEl.textContent = 'Không có vàng để bán';
           inspectMetricEl.textContent = '• Bạn đang giữ 0 chỉ vàng';
           inspectMetricEl.classList.remove('is-savings');
@@ -1071,50 +1073,29 @@
         }
 
         const sellPrice = state.goldSellPricePerChi;
-        let idx = state.goldDots.findIndex((g) => (g.chi || 1) === 1);
-        let posX = state.width * 0.5;
-        let posY = state.height * 0.45;
+        const idx = state.goldDots.findIndex((g) => (g.chi || 1) === 1);
+        const targetIdx = idx !== -1 ? idx : state.goldDots.length - 1;
+        const targetGold = state.goldDots[targetIdx];
+        const currentChi = targetGold.chi || 1;
 
-        if (idx !== -1) {
-          const sold = state.goldDots[idx];
-          posX = sold.x;
-          posY = sold.y;
-          state.goldDots.splice(idx, 1);
+        if (currentChi > 1) {
+          targetGold.chi = currentChi - 1;
         } else {
-          const fiveChiDot = state.goldDots[state.goldDots.length - 1];
-          posX = fiveChiDot.x;
-          posY = fiveChiDot.y;
-          fiveChiDot.chi = (fiveChiDot.chi || 5) - 1;
-          if (fiveChiDot.chi <= 0) {
-            state.goldDots.pop();
-          } else {
-            for (let i = 0; i < 4; i++) {
-              const ang = (Math.PI * 2 * i) / 4;
-              state.goldDots.push({
-                chi: 1,
-                x: posX + Math.cos(ang) * 10,
-                y: posY + Math.sin(ang) * 10,
-                vx: Math.cos(ang) * 1.05,
-                vy: Math.sin(ang) * 1.05,
-                pulsePhase: Math.random() * Math.PI * 2,
-                trail: []
-              });
-            }
-          }
+          state.goldDots.splice(targetIdx, 1);
         }
 
         state.mergeWaves.push({
-          x: posX,
-          y: posY,
-          radius: 6,
-          maxRadius: 65,
+          x: targetGold ? targetGold.x : state.width * 0.5,
+          y: targetGold ? targetGold.y : state.height * 0.45,
+          radius: 14,
+          maxRadius: 120,
           alpha: 0.95,
           rgb: { r: 249, g: 115, b: 22 }
         });
 
         spawnDotsFromAmount(sellPrice);
-
         const remainingChi = getTotalGoldChi();
+
         inspectUnitEl.textContent = '💸 Đã bán 1 chỉ vàng';
         inspectMetricEl.textContent = `• Nhận ${formatVND(sellPrice)} • Còn lại: ${remainingChi} chỉ`;
         inspectMetricEl.classList.add('is-savings');
@@ -1139,7 +1120,7 @@
         state.hoveredId = null;
 
         if (remainingCash >= 1000) {
-          const tiersDesc = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+          const tiersDesc = [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
           let rem = remainingCash;
           for (const t of tiersDesc) {
             const val = TIER_CONFIG[t].value;
@@ -1266,7 +1247,7 @@
           }
         }
 
-        const tiersAsc = [1, 2, 4, 5, 6, 7, 8, 9, 10];
+        const tiersAsc = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11];
         for (const t of tiersAsc) {
           const cfg = TIER_CONFIG[t];
           if (!cfg || !cfg.mergeCount || !cfg.nextTier) continue;
@@ -1397,18 +1378,29 @@
 
       let lastTime = performance.now();
       let lastHudUpdate = 0;
+      let lastAutoSave = 0;
 
       function renderFrame(now) {
         const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
         lastTime = now;
+        const isPaused = state.daysPerSecond === 0;
 
-        if (state.daysPerSecond > 0) {
+        if (!isPaused) {
           processDaysAdvance(state.daysPerSecond * dt);
+          // Cập nhật số ngày ngay mỗi frame để bộ đếm ngày chạy mượt hơn
+          const currentDay = Math.floor(state.dayProgress) % 365;
+          yearCounterEl.textContent = `${state.yearIndex}`;
+          dayCounterEl.textContent = `${currentDay}`;
         }
 
-        if (now - lastHudUpdate >= 100) {
+        if (now - lastHudUpdate >= 120) {
           updateInterestHud();
           lastHudUpdate = now;
+        }
+
+        if (now - lastAutoSave >= 2500 && !isPaused) {
+          saveToLocalStorage();
+          lastAutoSave = now;
         }
 
         const w = state.width;
@@ -1423,8 +1415,10 @@
 
           state.dots.forEach((d) => {
             if (!d.merging) return;
-            d.trail.push({ x: d.x, y: d.y });
-            if (d.trail.length > 12) d.trail.shift();
+            if (!isPaused) {
+              d.trail.push({ x: d.x, y: d.y });
+              if (d.trail.length > 8) d.trail.shift();
+            }
             d.x += (state.activeMerge.targetX - d.x) * (0.14 + ease * 0.35);
             d.y += (state.activeMerge.targetY - d.y) * (0.14 + ease * 0.35);
           });
@@ -1434,11 +1428,22 @@
           }
         }
 
-        state.dots.forEach((d) => {
+        const MAX_RENDER_DOTS = 260;
+        const renderDots = state.dots.length > MAX_RENDER_DOTS
+          ? state.dots.slice(state.dots.length - MAX_RENDER_DOTS)
+          : state.dots;
+
+        renderDots.forEach((d) => {
           if (d.merging) return;
 
+          if (isPaused) {
+            // Khi dừng: xóa đuôi để các đốm đứng yên không còn vệt đuôi
+            if (d.trail.length > 0) d.trail.length = 0;
+            return;
+          }
+
           d.trail.push({ x: d.x, y: d.y });
-          const maxTrail = d.tier >= 11 ? 14 : d.tier >= 5 ? 10 : d.tier >= 2 ? 7 : 5;
+          const maxTrail = d.tier >= 11 ? 10 : d.tier >= 5 ? 7 : 4;
           if (d.trail.length > maxTrail) d.trail.shift();
 
           d.vx += (Math.random() - 0.5) * 0.03;
@@ -1489,31 +1494,36 @@
           ctx.stroke();
         });
 
-        const orderedDots = [...state.dots].sort((a, b) => a.tier - b.tier);
+        const orderedDots = [...renderDots].sort((a, b) => a.tier - b.tier);
 
         orderedDots.forEach((d) => {
           const cfg = TIER_CONFIG[d.tier] || TIER_CONFIG[1];
           const rgb = cfg.rgb;
           const isSelected = d.id === state.selectedId || d.id === state.hoveredId;
-          const pulse = Math.sin(now * 0.004 + d.pulsePhase) * 0.2;
+          const pulse = isPaused ? 0 : Math.sin(now * 0.004 + d.pulsePhase) * 0.2;
           const r = Math.max(d.radius + pulse, 1.3);
 
-          if (d.trail.length > 1) {
-            const startIdx = d.trail.length > 1 ? 1 : 0;
-            for (let i = startIdx; i < d.trail.length; i += 2) {
-              const p0 = d.trail[i - 1];
-              const p1 = d.trail[i];
-              const t = i / d.trail.length;
-              ctx.beginPath();
-              ctx.moveTo(p0.x, p0.y);
-              ctx.lineTo(p1.x, p1.y);
-              ctx.strokeStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${t * (d.tier >= 2 ? 0.5 : 0.32)})`;
-              ctx.lineWidth = Math.max(r * t * 1.1, 0.8);
-              ctx.lineCap = 'round';
-              ctx.stroke();
+          // Vẽ vệt đuôi sáng ngắn và mịn tan dần giống trong hình (chỉ khi đang chạy)
+          if (!isPaused && d.trail.length > 1) {
+            const tail = d.trail[0];
+            const head = d.trail[d.trail.length - 1];
+            const trailGrad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+            trailGrad.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0)`);
+            trailGrad.addColorStop(1, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${d.tier >= 2 ? 0.52 : 0.32})`);
+
+            ctx.beginPath();
+            ctx.moveTo(tail.x, tail.y);
+            for (let i = 1; i < d.trail.length; i++) {
+              ctx.lineTo(d.trail[i].x, d.trail[i].y);
             }
+            ctx.strokeStyle = trailGrad;
+            ctx.lineWidth = Math.max(r * 0.9, 1);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
           }
 
+          // Khôi phục quầng sáng tỏa tròn chuyển sắc (createRadialGradient) cho tất cả đốm tiền
           const glowRadius = r * (d.tier >= 11 ? 2.8 : 2.1 + d.tier * 0.12);
           const glow = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, glowRadius);
           glow.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${d.tier >= 11 ? 0.85 : d.tier >= 2 ? 0.65 : 0.45})`);
@@ -1525,19 +1535,19 @@
           ctx.fill();
 
           if (cfg.shape === 'star') {
-            drawStarPath(d.x, d.y, 5, r * 1.25, r * 0.54, d.rotation);
+            drawStarPath(d.x, d.y, 5, r * 1.35, r * 0.58, d.rotation);
             ctx.fillStyle = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
             ctx.fill();
 
-            drawStarPath(d.x, d.y, 5, r * 0.62, r * 0.27, d.rotation);
+            drawStarPath(d.x, d.y, 5, r * 0.65, r * 0.28, d.rotation);
             ctx.fillStyle = cfg.coreColor;
             ctx.fill();
           } else if (cfg.shape === 'hexstar') {
-            drawStarPath(d.x, d.y, 6, r * 1.25, r * 0.6, d.rotation);
+            drawStarPath(d.x, d.y, 6, r * 1.35, r * 0.64, d.rotation);
             ctx.fillStyle = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
             ctx.fill();
 
-            drawStarPath(d.x, d.y, 6, r * 0.62, r * 0.3, d.rotation);
+            drawStarPath(d.x, d.y, 6, r * 0.65, r * 0.32, d.rotation);
             ctx.fillStyle = cfg.coreColor;
             ctx.fill();
           } else {
@@ -1547,7 +1557,7 @@
             ctx.fill();
 
             ctx.beginPath();
-            ctx.arc(d.x, d.y, r * 0.45, 0, Math.PI * 2);
+            ctx.arc(d.x, d.y, r * 0.48, 0, Math.PI * 2);
             ctx.fillStyle = cfg.coreColor;
             ctx.fill();
           }
@@ -1571,90 +1581,67 @@
         });
 
         state.goldDots.forEach((g) => {
-          const isFiveChi = (g.chi || 1) >= 5;
-          const baseRadius = isFiveChi ? 3.4 : 2.5;
-          const speed = isFiveChi ? 1.15 : 1.05;
-
-          if (!Array.isArray(g.trail)) g.trail = [];
-          g.trail.push({ x: g.x, y: g.y });
-          const maxTrail = isFiveChi ? 9 : 6;
-          if (g.trail.length > maxTrail) g.trail.shift();
-
-          g.vx += (Math.random() - 0.5) * 0.03;
-          g.vy += (Math.random() - 0.5) * 0.03;
-          const mag = Math.hypot(g.vx, g.vy) || 1;
-          g.vx = (g.vx / mag) * speed;
-          g.vy = (g.vy / mag) * speed;
-
-          g.x += g.vx * (dt * 60);
-          g.y += g.vy * (dt * 60);
-          const pad = baseRadius + 10;
-          if (g.x < pad) { g.x = pad; g.vx = Math.abs(g.vx); }
-          else if (g.x > w - pad) { g.x = w - pad; g.vx = -Math.abs(g.vx); }
-          if (g.y < pad) { g.y = pad; g.vy = Math.abs(g.vy); }
-          else if (g.y > h - pad - 44) { g.y = h - pad - 44; g.vy = -Math.abs(g.vy); }
-
-          const pulse = Math.sin(now * 0.0045 + (g.pulsePhase || 0)) * 0.25;
-          const r = Math.max(baseRadius + pulse, 1.8);
-
-          for (let i = 1; i < g.trail.length; i += 2) {
-            const p0 = g.trail[i - 1];
-            const p1 = g.trail[i];
-            const t = i / g.trail.length;
-            ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(p1.x, p1.y);
-            ctx.strokeStyle = `rgba(250, 204, 21, ${t * (isFiveChi ? 0.55 : 0.38)})`;
-            ctx.lineWidth = Math.max(r * t * 1.1, 0.9);
-            ctx.lineCap = 'round';
-            ctx.stroke();
+          const chi = g.chi || 1;
+          const isFiveChi = chi >= 5;
+          const r = isFiveChi ? 5.2 : 2.8;
+          if (!isPaused) {
+            g.x += g.vx * (dt * 60);
+            g.y += g.vy * (dt * 60);
+            const pad = r + 14;
+            if (g.x < pad) { g.x = pad; g.vx = Math.abs(g.vx); }
+            else if (g.x > w - pad) { g.x = w - pad; g.vx = -Math.abs(g.vx); }
+            if (g.y < pad) { g.y = pad; g.vy = Math.abs(g.vy); }
+            else if (g.y > h - pad - 44) { g.y = h - pad - 44; g.vy = -Math.abs(g.vy); }
           }
 
-          const glowRadius = r * (isFiveChi ? 3.2 : 2.3);
-          const glow = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, glowRadius);
-          glow.addColorStop(0, isFiveChi ? 'rgba(254, 240, 138, 0.98)' : 'rgba(253, 224, 71, 0.85)');
-          glow.addColorStop(0.5, isFiveChi ? 'rgba(250, 204, 21, 0.45)' : 'rgba(234, 179, 8, 0.28)');
-          glow.addColorStop(1, 'rgba(234, 179, 8, 0)');
+          const glowRadius = isFiveChi ? 8.5 : 13;
+          const goldGlow = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, glowRadius);
+          goldGlow.addColorStop(0, isFiveChi ? 'rgba(254, 240, 138, 0.32)' : 'rgba(253, 224, 71, 0.95)');
+          goldGlow.addColorStop(0.5, isFiveChi ? 'rgba(250, 204, 21, 0.12)' : 'rgba(234, 179, 8, 0.45)');
+          goldGlow.addColorStop(1, 'rgba(234, 179, 8, 0)');
           ctx.beginPath();
           ctx.arc(g.x, g.y, glowRadius, 0, Math.PI * 2);
-          ctx.fillStyle = glow;
+          ctx.fillStyle = goldGlow;
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(g.x, g.y, r, 0, Math.PI * 2);
-          ctx.fillStyle = isFiveChi ? '#fde047' : '#facc15';
+          ctx.fillStyle = isFiveChi ? '#facc15' : '#eab308';
           ctx.fill();
+          if (isFiveChi) {
+            ctx.strokeStyle = '#fef9c3';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          }
 
           ctx.beginPath();
-          ctx.arc(g.x, g.y, r * 0.46, 0, Math.PI * 2);
-          ctx.fillStyle = '#ffffff';
+          ctx.arc(g.x, g.y, r * 0.45, 0, Math.PI * 2);
+          ctx.fillStyle = '#fef9c3';
           ctx.fill();
 
-          ctx.font = `700 ${isFiveChi ? 10 : 9}px ui-sans-serif, system-ui, sans-serif`;
+          ctx.font = `700 ${isFiveChi ? 9 : 8}px ui-sans-serif, system-ui, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.fillStyle = isFiveChi ? '#fef08a' : '#fde047';
-          ctx.fillText(isFiveChi ? '5 chỉ' : '1 chỉ', g.x, g.y - r - 4);
+          ctx.fillStyle = '#fef08a';
+          ctx.fillText(`${chi} chỉ`, g.x, g.y - r - 3);
         });
 
         if (state.stockDots.length > 0) {
           const s = state.stockDots[0];
           const cpCount = getTotalStockCount();
-          s.x += s.vx * (dt * 60);
-          s.y += s.vy * (dt * 60);
-          const pad = 18;
-          if (s.x < pad) { s.x = pad; s.vx = Math.abs(s.vx); }
-          else if (s.x > w - pad) { s.x = w - pad; s.vx = -Math.abs(s.vx); }
-          if (s.y < pad) { s.y = pad; s.vy = Math.abs(s.vy); }
-          else if (s.y > h - pad - 44) { s.y = h - pad - 44; s.vy = -Math.abs(s.vy); }
+          if (!isPaused) {
+            s.x += s.vx * (dt * 60);
+            s.y += s.vy * (dt * 60);
+            const pad = 18;
+            if (s.x < pad) { s.x = pad; s.vx = Math.abs(s.vx); }
+            else if (s.x > w - pad) { s.x = w - pad; s.vx = -Math.abs(s.vx); }
+            if (s.y < pad) { s.y = pad; s.vy = Math.abs(s.vy); }
+            else if (s.y > h - pad - 44) { s.y = h - pad - 44; s.vy = -Math.abs(s.vy); }
+          }
 
-          const glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 13);
-          glow.addColorStop(0, 'rgba(56, 189, 248, 0.95)');
-          glow.addColorStop(0.5, 'rgba(56, 189, 248, 0.35)');
-          glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
           ctx.beginPath();
-          ctx.arc(s.x, s.y, 13, 0, Math.PI * 2);
-          ctx.fillStyle = glow;
+          ctx.arc(s.x, s.y, 8.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
           ctx.fill();
 
           ctx.fillStyle = '#38bdf8';
@@ -1805,6 +1792,7 @@
       document.getElementById('btn-spawn-100m').addEventListener('click', () => spawnDots(10, 1));
       document.getElementById('btn-spawn-200m').addEventListener('click', () => spawnDots(11, 1));
       document.getElementById('btn-spawn-500m').addEventListener('click', () => spawnDots(12, 1));
+      document.getElementById('btn-spawn-1b').addEventListener('click', () => spawnDots(13, 1));
       btnRemoveDot.addEventListener('click', () => removeOneDot());
 
       canvas.addEventListener('mousemove', (e) => {
